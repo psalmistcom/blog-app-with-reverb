@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
 class PostController extends Controller
 {
@@ -12,7 +14,14 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        $posts = Post::with(['user', 'comments.user'])
+            ->where('published', true)
+            ->orderBy('published_at', 'desc')
+            ->paginate(10);
+
+        return Inertia::render('Posts/Index', [
+            'posts' => $posts,
+        ]);
     }
 
     /**
@@ -36,7 +45,16 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        //
+        if (!$post->published && !Auth::user()?->is_admin) {
+            abort(404);
+        }
+
+        $post->load(['user', 'comments.user']);
+
+        return Inertia::render('Posts/Show', [
+            'post' => $post,
+            'comments' => $post->comments,
+        ]);
     }
 
     /**

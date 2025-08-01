@@ -1,32 +1,41 @@
-import { Head, Link, usePage } from "@inertiajs/react";
+import { Head, Link, usePage, useForm } from "@inertiajs/react";
 import Layout from "@/Layouts/Layout";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 
 export default function Show({ auth, post }) {
-    const { props } = usePage();
-    const [comments, setComments] = useState(post.comments);
-    const [newComment, setNewComment] = useState("");
+    const {
+        data,
+        setData,
+        post: submitForm,
+        processing,
+        reset,
+    } = useForm({
+        content: "",
+    });
 
+    const submitComment = (e) => {
+        e.preventDefault();
+        submitForm(route("comments.store", post.id), {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    // Real-time comments setup
     useEffect(() => {
-        window.Echo.channel(`post.${post.id}`).listen(
+        if (!window.Echo) return;
+
+        const channel = window.Echo.channel(`post.${post.id}`).listen(
             "CommentCreated",
             (data) => {
-                setComments((prev) => [...prev, data.comment]);
+                usePage().props.post.comments.unshift(data.comment);
             }
         );
 
         return () => {
-            window.Echo.leaveChannel(`post.${post.id}`);
+            channel.stopListening("CommentCreated");
         };
     }, [post.id]);
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (newComment.trim()) {
-            setNewComment("");
-            // The form submission will be handled by Inertia
-        }
-    };
 
     return (
         <Layout
@@ -66,11 +75,14 @@ export default function Show({ auth, post }) {
                                     </Link>
                                 )}
                             </div>
-                            <div className="text-gray-500 mb-4">
-                                Posted by {post.user.name} on{" "}
-                                {new Date(
-                                    post.published_at
-                                ).toLocaleDateString()}
+                            <div className="flex items-center text-sm text-gray-500 mb-4">
+                                <span>Posted by {post.user.name}</span>
+                                <span className="mx-2">•</span>
+                                <span>
+                                    {new Date(
+                                        post.published_at
+                                    ).toLocaleDateString()}
+                                </span>
                             </div>
                             <div
                                 className="prose max-w-none"
@@ -84,21 +96,15 @@ export default function Show({ auth, post }) {
                     <section className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                         <div className="p-6 bg-white border-b border-gray-200">
                             <h2 className="text-xl font-semibold mb-4">
-                                Comments ({comments.length})
+                                Comments ({post.comments.length})
                             </h2>
 
                             {auth?.user ? (
-                                <form
-                                    onSubmit={handleSubmit}
-                                    action={route("comments.store", post.id)}
-                                    method="POST"
-                                    className="mb-6"
-                                >
+                                <form onSubmit={submitComment} className="mb-6">
                                     <textarea
-                                        name="content"
-                                        value={newComment}
+                                        value={data.content}
                                         onChange={(e) =>
-                                            setNewComment(e.target.value)
+                                            setData("content", e.target.value)
                                         }
                                         className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                                         rows="3"
@@ -108,9 +114,12 @@ export default function Show({ auth, post }) {
                                     <div className="mt-2">
                                         <button
                                             type="submit"
-                                            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                            disabled={processing}
+                                            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
                                         >
-                                            Post Comment
+                                            {processing
+                                                ? "Posting..."
+                                                : "Post Comment"}
                                         </button>
                                     </div>
                                 </form>
@@ -126,7 +135,7 @@ export default function Show({ auth, post }) {
                             )}
 
                             <div className="space-y-4">
-                                {comments.map((comment) => (
+                                {post.comments.map((comment) => (
                                     <div
                                         key={comment.id}
                                         className="border-b border-gray-200 pb-4 last:border-0 last:pb-0"
