@@ -29,7 +29,7 @@ class CommentCreated
      *
      * @return array<int, \Illuminate\Broadcasting\Channel>
      */
-    public function broadcastOn()
+    public function broadcastOn(): Channel
     {
         return new Channel('post.' . $this->comment->post_id);
     }
