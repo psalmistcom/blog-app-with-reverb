@@ -28,6 +28,7 @@
     "dependencies": {
         "@inertiajs/progress": "^0.2.7",
         "@inertiajs/react": "^2.0.17",
+        "puppeteer": "^24.15.0",
         "react": "^19.1.1",
         "react-dom": "^19.1.1"
     }

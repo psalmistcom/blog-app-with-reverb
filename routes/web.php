@@ -17,7 +17,9 @@ use Inertia\Inertia;
 //     ]);
 // });
 
-
+Route::get('/receipt', function () {
+    return view('receipts.settings');
+});
 Route::get('/', [PostController::class, 'index'])->name('home');
 Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
