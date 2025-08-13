@@ -12,7 +12,9 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 12px;
             /* font-family: 'Arial', sans-serif; */
-            background-color: #0a1f3d;
+            background-color: #150E44;
+            background: url('background.png') no-repeat;
+            background-size: cover;
             color: #333;
             display: flex;
             flex-direction: column;
@@ -48,8 +50,8 @@
             width: 100%;
             height: 20px;
             background:
-                linear-gradient(45deg, transparent 33%, #0a1f3d 33%, #0a1f3d 66%, transparent 66%),
-                linear-gradient(-45deg, transparent 33%, #0a1f3d 33%, #0a1f3d 66%, transparent 66%);
+                linear-gradient(45deg, transparent 33%, #150E44 33%, #150E44 66%, transparent 66%),
+                linear-gradient(-45deg, transparent 33%, #150E44 33%, #150E44 66%, transparent 66%);
             background-size: 15px 40px;
             background-repeat: repeat-x;
             /* filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.15)); */
@@ -78,7 +80,7 @@
             padding: 5px 10px;
             background-color: #27ae60;
             color: white;
-            border-radius: 20px;
+            border-radius: 5px;
             font-size: 12px;
             font-weight: bold;
         }
@@ -118,9 +120,9 @@
 
 <body>
     <!-- Logo at the top -->
-    @if (file_exists(public_path('finnova_logo.png')))
+    @if (file_exists(public_path('Finnova_white_logo.png')))
         <img class="logo"
-            src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('finnova_logo.png'))) }}"
+            src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('Finnova_white_logo.png'))) }}"
             alt="Company Logo">
     @else
         <h2>Company Logo</h2>
@@ -132,54 +134,57 @@
             <div>
                 <div class="amount">₦1,250.00</div>
             </div>
-            <div class="status">COMPLETED</div>
+            <div class="status">DEBIT</div>
         </div>
 
         <div class="date">May 15, 2025 • 10:30 AM</div>
 
         <div class="details-content">
-            <div class="detail-label">Recipient</div>
+            <div class="detail-label">Receiver's Name</div>
             <div class="detail-value">Adewale David Oladipupo</div>
         </div>
         <div class="details-content">
-            <div class="detail-label">Account Number</div>
-            <div class="detail-value">**** 3456</div>
+            <div class="detail-label">Receiver's Account</div>
+            <div class="detail-value">8105081738</div>
+        </div>
+        <div class="details-content">
+            <div class="detail-label">Receiver's Bank</div>
+            <div class="detail-value">Opay</div>
         </div>
         <div class="details-content">
             <div class="detail-label">Reference</div>
             <div class="detail-value">RC787jrtykl-3246i435hlslSAda</div>
         </div>
         <div class="details-content">
-            <div class="detail-label">Description</div>
-            <div class="detail-value">Website Development Services</div>
+            <div class="detail-label">Sender Account</div>
+            <div class="detail-value">8890099009</div>
         </div>
-
-        {{-- <div class="detail-row">
-            <div class="detail-label">Recipient</div>
-            <div class="detail-value">Sarah Johnson</div>
+        <div class="details-content">
+            <div class="detail-label">Narration</div>
+            <div class="detail-value">Website Development of a concreate reason on the following reasons </div>
         </div>
-
-        <div class="detail-row">
-            <div class="detail-label">Account Number</div>
-            <div class="detail-value">**** 3456</div>
-        </div>
-
-        <div class="detail-row">
-            <div class="detail-label">Reference</div>
-            <div class="detail-value">INV-2023-05-001</div>
-        </div>
-
-        <div class="detail-row">
-            <div class="detail-label">Description</div>
-            <div class="detail-value">Website Development Services</div>
-        </div> --}}
     </div>
 
     <!-- Disclaimer text -->
     <div class="disclaimer">
-        This is an electronic receipt. Please save this for your records.
-        If you have any questions about this transaction, please contact
-        our support team within 30 days of the transaction date.
+        <p style="margin-bottom:8px">Please Note!</p>
+        <p style="font-weight: bold">This notification is for informational purposes only and does not guarantee
+            immediate credit. Due to the
+            nature of internet transactions, there may be occasional delays, interruptions, or data discrepancies beyond
+            our control.</p>
+        <div style="display: flex; justify-content:center; align-items:center">
+            <span style="margin-right: 4px; font-weight:bold"> Thank You </span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-smile-icon lucide-smile">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" x2="9.01" y1="9" y2="9" />
+                <line x1="15" x2="15.01" y1="9" y2="9" />
+            </svg>
+        </div>
+        <p style=""> </p>
+
     </div>
 </body>
 
